@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <!-- Subtle dot grid -->
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#CBD5E1" opacity="0.65" />
+    </pattern>
+
+    <!-- Soft card shadow -->
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.06" />
+    </filter>
+
+    <!-- Arrowheads -->
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0D9488" />
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706" />
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563EB" />
+    </marker>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1280" height="680" fill="#F8FAFC" />
+  <rect width="1280" height="680" fill="url(#dotGrid)" />
+
+  <!-- Header -->
+  <rect x="40" y="28" width="186" height="24" rx="12" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="1" />
+  <text x="133" y="44" font-size="11" font-weight="700" fill="#0369A1" text-anchor="middle" letter-spacing="1">SYSTEM ARCHITECTURE</text>
+  <text x="40" y="84" font-size="24" font-weight="800" fill="#0F172A">MI-BCI 闭环系统架构与安全边界</text>
+  <text x="40" y="106" font-size="13" fill="#475569">多源脑电采集 · PySide6 实验工作台 · 离线解码训练 · SQLite 可审计存储 · 熔断级在线控制 · 只读 AI Agent</text>
+
+  <!-- ==================== TOP ROW (3 CARDS) ==================== -->
+
+  <!-- Card 1: Multi-Source EEG Ingestion -->
+  <g filter="url(#cardShadow)">
+    <rect x="40" y="132" width="356" height="170" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <rect x="40" y="132" width="6" height="170" rx="3" fill="#2563EB" />
+  </g>
+  <text x="64" y="160" font-size="11" font-weight="700" fill="#2563EB" letter-spacing="0.8">01 / SIGNAL INGESTION</text>
+  <text x="64" y="184" font-size="17" font-weight="700" fill="#0F172A">多源 EEG 信号接入与回放</text>
+  <text x="64" y="206" font-size="12" fill="#64748B">sources.py · acquisition.py · stream.py</text>
+  <g font-size="12" fill="#334155">
+    <rect x="64" y="220" width="98" height="26" rx="6" fill="#F1F5F9" stroke="#E2E8F0" />
+    <text x="113" y="237" text-anchor="middle" font-weight="600">Synthetic / 回放</text>
+    <rect x="170" y="220" width="102" height="26" rx="6" fill="#F1F5F9" stroke="#E2E8F0" />
+    <text x="221" y="237" text-anchor="middle" font-weight="600">CSV / EDF / BDF</text>
+    <rect x="280" y="220" width="96" height="26" rx="6" fill="#F1F5F9" stroke="#E2E8F0" />
+    <text x="328" y="237" text-anchor="middle" font-weight="600">LSL (pylsl)</text>
+    <rect x="64" y="256" width="150" height="26" rx="6" fill="#EFF6FF" stroke="#BFDBFE" />
+    <text x="139" y="273" text-anchor="middle" font-weight="600" fill="#1D4ED8">Serial / 蓝牙串口 / TCP</text>
+    <rect x="222" y="256" width="154" height="26" rx="6" fill="#EFF6FF" stroke="#BFDBFE" />
+    <text x="299" y="273" text-anchor="middle" font-weight="600" fill="#1D4ED8">MNE-Python + pyserial</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="396" y1="217" x2="454" y2="217" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowBlue)" />
+  <text x="425" y="207" font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">实时帧块</text>
+
+  <!-- Card 2: Desktop Workbench & MI Paradigm -->
+  <g filter="url(#cardShadow)">
+    <rect x="462" y="132" width="356" height="170" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <rect x="462" y="132" width="6" height="170" rx="3" fill="#0D9488" />
+  </g>
+  <text x="486" y="160" font-size="11" font-weight="700" fill="#0D9488" letter-spacing="0.8">02 / DESKTOP WORKBENCH</text>
+  <text x="486" y="184" font-size="17" font-weight="700" fill="#0F172A">PySide6 研究工作台与 MI 范式</text>
+  <text x="486" y="206" font-size="12" fill="#64748B">workbench.py · desktop.py · research_desktop.py</text>
+  <g font-size="12" fill="#334155">
+    <text x="486" y="232">• 实时脑电波形、NumPy FFT 频谱与通道健康监测</text>
+    <text x="486" y="254">• 左右手运动想象视觉提示协议（准备/提示/想象/休息）</text>
+    <text x="486" y="276">• 项目创建、配置修订、回放复盘与报告导出</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="818" y1="217" x2="876" y2="217" stroke="#0D9488" stroke-width="2" marker-end="url(#arrowTeal)" />
+  <text x="847" y="207" font-size="10.5" font-weight="700" fill="#0D9488" text-anchor="middle">事件+信号</text>
+
+  <!-- Card 3: Offline Decoding & Training -->
+  <g filter="url(#cardShadow)">
+    <rect x="884" y="132" width="356" height="170" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <rect x="884" y="132" width="6" height="170" rx="3" fill="#7C3AED" />
+  </g>
+  <text x="908" y="160" font-size="11" font-weight="700" fill="#7C3AED" letter-spacing="0.8">03 / OFFLINE DECODING</text>
+  <text x="908" y="184" font-size="17" font-weight="700" fill="#0F172A">离线模型训练与版本管理</text>
+  <text x="908" y="206" font-size="12" fill="#64748B">research.py · scikit-learn · scipy · torch</text>
+  <g font-size="12" fill="#334155">
+    <rect x="908" y="220" width="146" height="26" rx="6" fill="#F5F3FF" stroke="#DDD6FE" />
+    <text x="981" y="237" text-anchor="middle" font-weight="700" fill="#6D28D9">FBCSP + LDA</text>
+    <rect x="1064" y="220" width="152" height="26" rx="6" fill="#F5F3FF" stroke="#DDD6FE" />
+    <text x="1140" y="237" text-anchor="middle" font-weight="700" fill="#6D28D9">EEGNet (PyTorch)</text>
+    <text x="908" y="272">• 支持本地校准数据 / BCI Competition IV-2a；可激活与回退</text>
+  </g>
+
+  <!-- ==================== CENTRAL AUDIT BUS BAR ==================== -->
+  <!-- Vertical connectors from Top Row to Bus -->
+  <line x1="218" y1="302" x2="218" y2="344" stroke="#475569" stroke-width="2" marker-end="url(#arrowSlate)" />
+  <line x1="640" y1="302" x2="640" y2="344" stroke="#475569" stroke-width="2" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)" />
+  <line x1="1062" y1="302" x2="1062" y2="344" stroke="#475569" stroke-width="2" marker-start="url(#arrowSlate)" marker-end="url(#arrowSlate)" />
+
+  <g filter="url(#cardShadow)">
+    <rect x="40" y="352" width="1200" height="68" rx="10" fill="#0F172A" />
+  </g>
+  <rect x="64" y="372" width="142" height="28" rx="6" fill="#0D9488" />
+  <text x="135" y="390" font-size="11.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">PROJECT AUDIT BUS</text>
+  <text x="226" y="382" font-size="15.5" font-weight="700" fill="#FFFFFF">SQLite 权威项目存储与数据治理总线（project.py）</text>
+  <text x="226" y="403" font-size="12" fill="#CBD5E1">逐采集块独立提交 · 配置修订版本 · sourcedata 原始文件与哈希留存 · 去标识导出（BIDS 兼容衍生） · 完整审计日志</text>
+
+  <!-- Vertical connectors from Bus to Bottom Row -->
+  <line x1="340" y1="420" x2="340" y2="462" stroke="#D97706" stroke-width="2" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)" />
+  <text x="352" y="446" font-size="11" font-weight="700" fill="#B45309">模型权重 / 控制与故障审计</text>
+
+  <line x1="940" y1="420" x2="940" y2="462" stroke="#0D9488" stroke-width="2" marker-end="url(#arrowTeal)" />
+  <text x="952" y="446" font-size="11" font-weight="700" fill="#0F766E">严格只读查询（无控制权限）</text>
+
+  <!-- ==================== BOTTOM ROW (2 WIDE CARDS) ==================== -->
+
+  <!-- Card 4: Fail-Safe Online Control & STM32 -->
+  <g filter="url(#cardShadow)">
+    <rect x="40" y="470" width="584" height="176" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <rect x="40" y="470" width="6" height="176" rx="3" fill="#D97706" />
+  </g>
+  <text x="64" y="498" font-size="11" font-weight="700" fill="#D97706" letter-spacing="0.8">04 / ONLINE CONTROL &amp; FAIL-SAFE HARDWARE</text>
+  <text x="64" y="522" font-size="17" font-weight="700" fill="#0F172A">在线闭环控制与 STM32 熔断安全边界</text>
+  <text x="64" y="544" font-size="12" fill="#64748B">online.py · online_desktop.py · firmware/stm32_reference/stm32_control.c</text>
+  <g font-size="12" fill="#334155">
+    <text x="64" y="570">• 输出闸门：置信度阈值确认、指令冷却窗口、异常自动发送 STOP 并锁定待复位</text>
+    <text x="64" y="592">• 故障覆盖：信号退化、时间戳异常、预测失败、ACK 错误、设备断链全链路拦截</text>
+    <rect x="64" y="606" width="236" height="24" rx="5" fill="#FEF3C7" stroke="#FDE68A" />
+    <text x="182" y="622" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">虚拟 STM32 / 串口 / TCP 外设协议</text>
+    <rect x="310" y="606" width="286" height="24" rx="5" fill="#FEF2F2" stroke="#FECACA" />
+    <text x="453" y="622" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">STM32 参考协议：ACK + 去重 + 输出看门狗</text>
+  </g>
+
+  <!-- Card 5: AI Research Agent & Read-Only MCP -->
+  <g filter="url(#cardShadow)">
+    <rect x="656" y="470" width="584" height="176" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <rect x="656" y="470" width="6" height="176" rx="3" fill="#0F172A" />
+  </g>
+  <text x="680" y="498" font-size="11" font-weight="700" fill="#0F172A" letter-spacing="0.8">05 / AI RESEARCH AGENT &amp; READ-ONLY MCP</text>
+  <text x="680" y="522" font-size="17" font-weight="700" fill="#0F172A">AI 辅助研究工作区与凭据隔离</text>
+  <text x="680" y="544" font-size="12" fill="#64748B">ai_agents.py · ai_retrieval.py · ai_providers.py · ai_mcp.py (LangGraph / MCP)</text>
+  <g font-size="12" fill="#334155">
+    <text x="680" y="570">• 本地资料与 PDF 证据检索（pypdf），输出实验分析、训练建议与设备故障诊断</text>
+    <text x="680" y="592">• 外发 Ollama / OpenAI 兼容接口前须显式确认；密钥存于系统 keyring，不入项目库</text>
+    <rect x="680" y="606" width="266" height="24" rx="5" fill="#ECFDF5" stroke="#A7F3D0" />
+    <text x="813" y="622" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065F46">MCP 仅开放项目/模型/日志只读接口</text>
+    <rect x="956" y="606" width="256" height="24" rx="5" fill="#F1F5F9" stroke="#CBD5E1" />
+    <text x="1084" y="622" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">人工审核闭环 · 零硬件写权限</text>
+  </g>
+</svg>

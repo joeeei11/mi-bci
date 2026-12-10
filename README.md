@@ -1,87 +1,91 @@
-# MI-BCI
-
 <div align="center">
 
-## 首个开源的基于运动想象的脑电上位机 Agent
+<img src="assets/banner.jpg" alt="MI-BCI Hero Banner" width="100%" />
 
-面向脑机接口研究者的 Windows 实验工作台：从脑电采集、运动想象实验、模型训练，到在线控制与 AI 辅助研究，统一在一个可追溯的项目中完成。
+# MI-BCI
 
-[宣传视频](#宣传视频) · [功能总览](#功能总览) · [界面预览](#界面预览) · [快速开始](#快速开始) · [安全边界](#数据与安全) · [开发与测试](#开发与测试)
+**开源运动想象脑电（Motor Imagery EEG）上位机 Agent 与可复现 BCI 研究工作台**
+
+集脑电采集、运动想象实验、离线模型训练、在线硬件闭环控制与 AI 辅助研究于一体的项目级可审计平台。
+
+![Python](https://img.shields.io/badge/Python-%E2%89%A53.11-000000?style=flat-square&logo=python&logoColor=white)
+![GUI](https://img.shields.io/badge/Desktop-PySide6-000000?style=flat-square)
+![ML](https://img.shields.io/badge/Decoding-FBCSP%2BLDA%20%7C%20EEGNet-00d4aa?style=flat-square)
+![Agent](https://img.shields.io/badge/AI%20Agent-LangGraph%20%2B%20Read--Only%20MCP-000000?style=flat-square)
+![Storage](https://img.shields.io/badge/Audit-SQLite%20%2B%20BIDS--Compatible-000000?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-Windows-000000?style=flat-square)
+
+[宣传视频](#宣传视频) · [核心能力](#核心能力) · [界面与效果](#界面与效果) · [快速运行](#快速运行) · [安全与治理边界](#安全与治理边界) · [目录结构](#目录结构)
 
 </div>
 
-> MI-BCI 是一个面向研究与原型验证的开源脑电上位机 Agent。它把“信号、模型、设备、实验记录和研究资料”组织成同一个可审计工作流，帮助研究者把运动想象实验从一次性演示推进到可复现的闭环。
+---
 
 ## 宣传视频
 
-[![观看 MI-BCI 宣传视频](assets/video/cover.png)](assets/video/mi-bci-promo.mp4)
+<div align="center">
 
-[观看 32 秒宣传视频](assets/video/mi-bci-promo.mp4) · By Xren
+[![观看 MI-BCI 32 秒宣传视频](assets/video/cover.png)](assets/video/mi-bci-promo.mp4)
 
-## 为什么做 MI-BCI
+[▶ 观看 32 秒宣传视频 (`assets/video/mi-bci-promo.mp4`)](assets/video/mi-bci-promo.mp4)
 
-运动想象脑机接口通常需要在多个软件之间切换：采集工具、实验脚本、训练代码、设备控制和研究资料彼此分散，难以复盘一次实验到底使用了什么数据、模型和控制策略。
+</div>
 
-MI-BCI 将这些环节收拢到项目级工作流中。每个项目保存配置版本、原始来源、事件、模型元数据、控制记录和审计日志；研究者可以回放、训练、激活、回退并生成报告。
+---
 
-## 功能总览
+## 核心能力
 
-| 工作流 | 你可以做什么 |
+| 模块 | 核心技术与工程实现 |
 | --- | --- |
-| 项目管理 | 创建和重开实验项目，保存配置修订、记录和审计事件 |
-| 设备连接 | 使用模拟 EEG、CSV/EDF/BDF、LSL、串口、蓝牙串口或 TCP 信号源 |
-| 采集与回放 | 查看 EEG 波形、频谱、通道健康和事件，回放已记录信号 |
-| 运动想象实验 | 运行左右手视觉提示协议，记录准备、提示、想象、休息和停止事件 |
-| 离线训练 | 使用本地校准记录或 BCI Competition IV-2a 数据训练 FBCSP+LDA / EEGNet |
-| 在线控制 | 连接虚拟 STM32、串口或 TCP 设备，进行带确认、冷却和故障停止的控制 |
-| AI 辅助研究 | 导入研究资料，检索来源，获取实验分析、训练建议和设备诊断，并由研究者审核 |
-| 数据治理 | 保留原始来源和哈希，支持去标识导出、BIDS 兼容衍生文件和 SQLite 审计日志 |
+| **项目管理与审计** | 项目级可追溯工作流；SQLite 权威存储配置修订、采集块（逐块独立提交）、模型元数据、控制记录与审计日志 |
+| **多源信号采集与回放** | 支持模拟 EEG、CSV / EDF / BDF（MNE-Python）、LSL（`pylsl`）、串口 / 蓝牙串口（`pyserial`）与 TCP 信号源；实时波形、NumPy FFT 频谱、通道健康监测与历史回放 |
+| **运动想象实验协议** | 左右手视觉提示范式，精准记录准备、提示、想象、休息与停止事件标记 |
+| **离线解码与模型训练** | 基于本地校准数据或 BCI Competition IV-2a 数据训练 **FBCSP + LDA** / **EEGNet**（`scikit-learn` / `scipy` / `torch`），支持模型激活与版本回退 |
+| **在线闭环控制** | 支持虚拟 STM32、串口或 TCP 外设连接；内置指令确认、冷却窗口、故障熔断与参考 C 控制协议（`firmware/stm32_reference/`） |
+| **AI 辅助研究 Agent** | 基于 `LangGraph` 与只读 `MCP` 服务；支持导入研究资料与 PDF（`pypdf`），提供带来源引用的实验分析、训练建议与设备诊断，所有建议需研究者审核 |
+| **数据治理与去标识** | `sourcedata` 保留原始文件与哈希；支持去标识打包导出与 BIDS 兼容衍生文件 |
 
-## 闭环工作流
+---
 
-```text
-项目 → 设备 → 采集/回放 → 运动想象实验 → 离线训练 → 在线控制 → AI 辅助研究
-```
+## 闭环系统架构与安全边界
 
-在线输出有明确的安全边界：低置信度、信号退化、时间戳异常、预测失败、设备 ACK 错误或连接断开都会阻止控制并尝试发送 STOP；故障后需要显式复位。真实外设仍必须在选定硬件上完成独立验收。
+<img src="assets/system_architecture.svg" alt="MI-BCI 系统架构图" width="100%" />
 
-## 界面预览
+- **Fail-Safe 在线熔断**：低置信度、信号退化、时间戳异常、预测失败、设备 ACK 错误或连接断开时，系统自动阻止控制输出并尝试发送 `STOP`，故障后须显式复位。
+- **STM32 参考协议**：`firmware/stm32_reference/` 提供 ACK 应答、重复命令去重、输出看门狗与断链安全边界的 C 参考实现（非特定开发板可直接烧录的镜像，真实外设须在目标硬件完成独立验收）。
 
-### 研究工作台
+---
 
-![项目管理](assets/screenshots/01-project.png)
+## 界面与效果
 
-![设备连接](assets/screenshots/02-device-connection.png)
+### 研究工作台（6 屏核心视图）
 
-![采集与回放](assets/screenshots/03-acquisition-replay.png)
+| 项目管理 | 设备连接 |
+| :---: | :---: |
+| ![项目管理](assets/screenshots/01-project.png) | ![设备连接](assets/screenshots/02-device-connection.png) |
 
-![离线训练](assets/screenshots/04-offline-training.png)
+| 采集与回放 | 离线训练 |
+| :---: | :---: |
+| ![采集与回放](assets/screenshots/03-acquisition-replay.png) | ![离线训练](assets/screenshots/04-offline-training.png) |
 
-![在线控制](assets/screenshots/05-online-control.png)
+| 在线控制 | AI 工作区 |
+| :---: | :---: |
+| ![在线控制](assets/screenshots/05-online-control.png) | ![AI 工作区](assets/screenshots/06-ai-workspace.png) |
 
-![AI 工作区](assets/screenshots/06-ai-workspace.png)
-
-### 运动想象实验配置
+### 运动想象实验与模型配置
 
 ![实验与模型](assets/screenshots/07-experiment-training.png)
 
-## 快速开始
+---
 
-### 环境
+## 快速运行
 
-- Windows 桌面端工作流
-- Python 3.11 或更高版本
-- 核心数据层仅依赖 Python 标准库
-- 采集、桌面、训练和 AI 能力通过可选依赖安装
+### 环境要求
 
-### 运行核心测试
+- **操作系统**：Windows（桌面端工作流）
+- **Python**：`>= 3.11`（核心数据层仅依赖标准库，其余能力按可选依赖组安装）
 
-```powershell
-$env:PYTHONPATH = 'src'
-py -m unittest discover -s tests -v
-```
-
-### 启动桌面工作台
+### 1. 安装依赖并启动桌面工作台
 
 ```powershell
 py -m venv .venv
@@ -90,22 +94,33 @@ $env:PYTHONPATH = 'src'
 .\.venv\Scripts\python.exe -m mi_bci.workbench
 ```
 
-如果只需要采集监视器，可以启动：
+仅启动采集监视器：
 
 ```powershell
 .\.venv\Scripts\python.exe -m mi_bci.desktop
 ```
 
-### 使用 Python 核心
+### 2. 运行测试与模拟闭环验证
+
+```powershell
+# 核心单元测试（完整 AI / 桌面测试需安装对应 extras）
+$env:PYTHONPATH = 'src'
+py -m unittest discover -s tests -v
+
+# 模拟闭环与最终 STOP 验证
+.\.venv\Scripts\python.exe release/validate_simulation.py
+```
+
+### 3. Python 核心 API 示例
 
 ```python
 from pathlib import Path
-
 from mi_bci import Project, ReplaySource, SyntheticSource
 
 project = Project.create(Path("study"), "MI study", subject="01")
 source = SyntheticSource(event_samples={100: "left", 300: "right"})
 source.start()
+
 blocks = []
 while (block := source.read()) is not None:
     blocks.append(block)
@@ -115,33 +130,36 @@ replay = ReplaySource(project, recording_id)
 replay.start()
 while (block := replay.read()) is not None:
     print(block.timestamps[0], block.events)
+
 project.export_deidentified("study-export.zip")
 project.close()
 ```
 
-## 数据与安全
+---
 
-- SQLite 是记录、配置修订和审计事件的权威存储；每个采集块独立提交。
-- 导入的原始文件保存在项目 `sourcedata`，去标识导出会移除原始来源、身份元数据、项目名、绝对时间起点和非标准自由文本标签。
-- 去标识导出中的伪名只是本地项目标识，不等于参与者同意，也不等于波形数据已完成匿名化。
-- AI 默认使用本地证据摘录；切换到 Ollama 或 OpenAI 兼容接口时，发送问题和证据前需要确认，密钥写入操作系统凭据库而不写入项目文件。
-- MCP 服务只开放项目、模型、报告和日志的读取能力，不提供设备指令工具。
-- STM32 参考协议包含 ACK、重复命令处理、输出看门狗和断链边界；它不是特定开发板的固件镜像。
+## 安全与治理边界
 
-## 开发与测试
+- **去标识导出边界**：导出包会移除原始来源、身份元数据、项目名、绝对时间起点与非标准自由文本标签；其中的伪名仅为本地项目标识，不等同于参与者知情同意或 EEG 波形完全匿名化。
+- **AI 与凭据隔离**：默认仅在本地做证据摘录；切换至 Ollama 或 OpenAI 兼容接口发送问题与证据前需显式确认，API 密钥存入操作系统凭据库（`keyring`），绝不写入项目文件。
+- **只读 MCP 权限**：MCP 服务（`src/mi_bci/ai_mcp.py`）仅开放项目、模型、报告与日志的只读查询，**不提供任何设备控制指令工具**。
+- **验证边界**：真实脑电硬件、CUDA 加速及打包安装器（`release/build.ps1` / `release/installer.nsi`）的启动与卸载仍需在目标硬件环境独立验收。
 
-项目包名为 `mi-bci-platform`，源码位于 `src/mi_bci`，测试位于 `tests`。桌面端使用 PySide6，FFT 使用 NumPy，EDF/BDF 使用 MNE-Python，LSL 使用 pylsl，串口使用 pyserial；训练和 AI 集成按需安装。
+---
 
-Windows 构建脚本位于 `release/build.ps1`，会生成桌面程序、只读 MCP 程序和按用户安装器。`release/validate_simulation.py` 可验证模拟闭环和最终 STOP；模拟结果不等于真实脑电或真实外设性能。
+## 目录结构
 
-当前验证边界：核心、采集、研究和在线逻辑已有测试；完整 AI 测试需要安装 `.[ai]`，桌面测试需要安装 `.[desktop]`。真实设备、CUDA 加速和安装后启动/卸载仍需在目标环境验收。
+```text
+mi-bci/
+├── pyproject.toml                  # 包配置 (mi-bci-platform) 与 4 组可选依赖
+├── src/mi_bci/                     # 核心源码（项目、采集、训练、在线控制、PySide6 工作台、LangGraph/MCP）
+├── firmware/stm32_reference/       # STM32 C 控制协议与看门狗参考实现
+├── release/                        # Windows 打包脚本 (build.ps1)、NSIS 安装器与模拟闭环验证
+├── tests/                          # 单元测试（核心、采集、研究、在线、AI、桌面）
+└── assets/                         # 宣传视频与 7 张界面截图
+```
 
-## 参考资料
-
-- [STM32 控制协议与集成参考](firmware/stm32_reference/README.md)
-- [发布构建脚本](release/build.ps1)
-- [项目依赖与可选能力](pyproject.toml)
+---
 
 ## 许可证
 
-本仓库当前未附带许可证文件。正式对外协作前，请补充项目许可证及第三方依赖的分发核查。
+本仓库当前未附带开源许可证文件；对外分发或协作前请补充 `LICENSE` 及第三方依赖合规核查。
